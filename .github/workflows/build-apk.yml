@@ -1,23 +1,22 @@
-
 name: Build Steelborn APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract project ZIP
+      - name: Extract project
         run: |
           mkdir project
           unzip -q Steelborn_Standalone_Project.zip -d project
-          find project -name settings.gradle -print
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -32,11 +31,11 @@ jobs:
 
       - name: Build APK
         run: |
-          cd project/Steelborn_Standalone_Project
+          cd project
           gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Steelborn-Standalone-APK
-          path: project/Steelborn_Standalone_Project/app/build/outputs/apk/debug/app-debug.apk
+          path: project/app/build/outputs/apk/debug/app-debug.apk
